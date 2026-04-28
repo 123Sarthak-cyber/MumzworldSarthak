@@ -24,7 +24,7 @@ Mumzworld processes thousands of return requests daily across English and Arabic
 ```bash
 # Clone the repo
 git clone <repo-url>
-cd mumzworld-returns-classifier
+cd Mumzworld
 
 # Create and activate virtual environment
 python -m venv .venv
@@ -41,7 +41,7 @@ pip install -e ".[dev]"
 mumzworld-classify classify "The item arrived broken, I want my money back."
 ```
 
-**Run the full eval suite (12 test cases):**
+**Run the full eval suite (14 test cases):**
 ```bash
 mumzworld-classify evals --output evals_report.md --json evals_report.json
 ```
@@ -58,7 +58,7 @@ mumzworld-classify demo
 
 See [EVALS.md](./EVALS.md) for the full eval report, test cases, and failure analysis.
 
-**TL;DR:** 12 diverse test cases covering easy, medium, adversarial, and multilingual scenarios. Rubric:
+**TL;DR:** 14 diverse test cases covering easy, medium, adversarial, and multilingual scenarios. Rubric:
 - **Reason Correctness**: Did we pick the right category?
 - **Confidence Appropriateness**: Is the confidence score reasonable?
 - **Grounding**: Are the evidence snippets extracted from the input?
@@ -150,7 +150,7 @@ Structured JSON with reasoning in EN and AR
     ├── __init__.py
     ├── models.py                              # Pydantic schemas
     ├── classify.py                            # Core classification logic
-    ├── evals.py                               # 12 test cases + eval harness
+    ├── evals.py                               # 14 test cases + eval harness
     ├── cli.py                                 # CLI entry point
     └── ui.py                                  # Gradio demo interface
 ```
@@ -221,11 +221,11 @@ All failures are logged with explicit reasoning, making them actionable for futu
 ## Testing
 
 ```bash
-# Run eval harness (12 test cases)
+# Run eval harness (14 test cases)
 mumzworld-classify evals
 
 # Sample output:
-# Score: 12/12 (100.0%)
+# Score: 14/14 (100.0%)
 # (See EVALS.md for details)
 ```
 
